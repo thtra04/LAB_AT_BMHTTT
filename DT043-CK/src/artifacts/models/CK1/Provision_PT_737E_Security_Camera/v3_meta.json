@@ -1,0 +1,13 @@
+{
+ "device": "Provision_PT_737E_Security_Camera",
+ "model": "V1 int8 + NR",
+ "thr": 0.8469493425062812,
+ "ws": 40,
+ "nr": {
+  "col": "H_L0.01_weight",
+  "col_index": 27,
+  "raw_thr": 1.5,
+  "n": 100,
+  "k": 2
+ }
+}

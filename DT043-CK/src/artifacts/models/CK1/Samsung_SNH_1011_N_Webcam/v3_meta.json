@@ -1,0 +1,13 @@
+{
+ "device": "Samsung_SNH_1011_N_Webcam",
+ "model": "V1 int8 + NR",
+ "thr": 0.2362183339528433,
+ "ws": 384,
+ "nr": {
+  "col": "H_L0.01_weight",
+  "col_index": 27,
+  "raw_thr": 1.5,
+  "n": 100,
+  "k": 4
+ }
+}

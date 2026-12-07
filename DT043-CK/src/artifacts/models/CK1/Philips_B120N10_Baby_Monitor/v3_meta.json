@@ -1,0 +1,13 @@
+{
+ "device": "Philips_B120N10_Baby_Monitor",
+ "model": "V1 int8 + NR",
+ "thr": 0.3352370466744396,
+ "ws": 298,
+ "nr": {
+  "col": "H_L0.01_weight",
+  "col_index": 27,
+  "raw_thr": 1.5,
+  "n": 100,
+  "k": 2
+ }
+}

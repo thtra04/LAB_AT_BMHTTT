@@ -1,0 +1,13 @@
+{
+ "device": "Ecobee_Thermostat",
+ "model": "V1 int8 + NR",
+ "thr": 0.36518942296656687,
+ "ws": 152,
+ "nr": {
+  "col": "H_L0.01_weight",
+  "col_index": 27,
+  "raw_thr": 1.5,
+  "n": 100,
+  "k": 7
+ }
+}

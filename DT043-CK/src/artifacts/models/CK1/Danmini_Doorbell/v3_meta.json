@@ -1,0 +1,13 @@
+{
+ "device": "Danmini_Doorbell",
+ "model": "V1 int8 + NR",
+ "thr": 10.631302719549202,
+ "ws": 12,
+ "nr": {
+  "col": "H_L0.01_weight",
+  "col_index": 27,
+  "raw_thr": 1.5,
+  "n": 100,
+  "k": 2
+ }
+}

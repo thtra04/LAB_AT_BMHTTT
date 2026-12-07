@@ -1,0 +1,13 @@
+{
+ "device": "SimpleHome_XCS7_1003_WHT_Security_Camera",
+ "model": "V1 int8 + NR",
+ "thr": 18.07496472142382,
+ "ws": 42,
+ "nr": {
+  "col": "H_L0.01_weight",
+  "col_index": 27,
+  "raw_thr": 1.5,
+  "n": 100,
+  "k": 3
+ }
+}

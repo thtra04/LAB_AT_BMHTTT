@@ -19,7 +19,7 @@ DT043-CK/src/data/raw
 DT043-CK/src/data/download/
 DT043-CK/src/data/processed
 DT043-CK/src/results/
-DT043-CK/src/artifacts/
+DT043-CK/src/artifacts/savedmodel_tmp/
 DT043-CK/src/.tmp/
 DT043-CK/src/report/node_modules
 DT043-CK/src/db/*.sqlite3
