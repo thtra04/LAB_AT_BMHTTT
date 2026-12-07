@@ -1,5 +1,6 @@
 LAB1-9/LAB4/video/
 ~$*
+.claude/
 LAB1-9/LAB1/video/
 DT043/src/.venv/
 DT043/src/data/raw/
@@ -13,3 +14,13 @@ DT043/src/.tmp/
 DT043/src/report/node_modules/
 DT043/src/db/*.sqlite3
 DT043/tailieu/video/
+DT043-CK/src/.venv
+DT043-CK/src/data/raw
+DT043-CK/src/data/download/
+DT043-CK/src/data/processed
+DT043-CK/src/results/
+DT043-CK/src/artifacts/
+DT043-CK/src/.tmp/
+DT043-CK/src/report/node_modules
+DT043-CK/src/db/*.sqlite3
+DT043-CK/tailieu/video/

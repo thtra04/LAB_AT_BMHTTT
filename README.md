@@ -22,6 +22,7 @@ Repository lưu trữ các bài thực hành của học phần **An toàn Bảo
 | [LAB1-9/LAB9/LAB10](LAB1-9/LAB9/LAB10/) | Remote DNS Cache Poisoning – tấn công Kaminsky từ xa (pfSense + Kali, runbook trong `trien_khai/`) |
 | [LAB10-15](LAB10-15/) | Các bài Lab 10–15 (chưa có) |
 | [DT043](DT043/) | Bài giữa kỳ – Phát hiện botnet IoT bằng autoencoder nhẹ (N-BaIoT, per-device AE, lượng tử hóa int8, edge benchmark, MTD lai, tái lập bài báo Masud 2025; hệ thống AI / BE / DB / FE) |
+| [DT043-CK](DT043-CK/) | Bài cuối kỳ – nâng cấp DT043: bắt flood tcp/udp giả mạo nguồn (bộ đếm độ mới nguồn NR → V3), MTD lai vòng kín trên mạng giả lập theo topology Masud 2025, học liên kết 9 gateway chống đầu độc; báo cáo, slide, notebook, video mẫu |
 
 ## Cấu trúc Repository
 
@@ -35,10 +36,14 @@ LAB_AT_BMHTTT/
 │   └── LAB9/
 │       └── LAB10/         # Remote DNS Cache Poisoning: baocao/, trien_khai/, LAB10_Resources/
 ├── LAB10-15/              # các bài Lab 10–15
-└── DT043/                 # bài giữa kỳ
-    ├── README.md          # hướng dẫn chạy lại từ đầu
-    ├── src/               # mã nguồn: ai/ backend/ db/ frontend/ data/ results/ artifacts/ report/
-    └── tailieu/           # báo cáo, slide, kịch bản, hỏi – đáp, docs/ (bài báo, bản dịch, tái lập)
+├── DT043/                 # bài giữa kỳ
+│   ├── README.md          # hướng dẫn chạy lại từ đầu
+│   ├── src/               # mã nguồn: ai/ backend/ db/ frontend/ data/ results/ artifacts/ report/
+│   └── tailieu/           # báo cáo, slide, kịch bản, hỏi – đáp, docs/ (bài báo, bản dịch, tái lập)
+└── DT043-CK/              # bài cuối kỳ (nâng cấp từ DT043)
+    ├── README.md          # hướng dẫn chạy lại + kết quả chính
+    ├── src/               # mã nguồn giữa kỳ + CK1/CK2/CK3 (data, .venv là junction về DT043/src)
+    └── tailieu/           # báo cáo + slide cuối kỳ, kịch bản, nhật ký, giua_ky/ (bản giữa kỳ giữ nguyên)
 ```
 
 Mỗi thư mục Lab có file `README.md` (hoặc báo cáo) mô tả: họ tên, MSSV, tên bài Lab, nội dung đã thực hiện, kết quả và các lưu ý để giảng viên kiểm tra hoặc chạy lại bài làm. Video quay màn hình không đưa lên repository vì dung lượng lớn.

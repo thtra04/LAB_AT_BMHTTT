@@ -1,0 +1,6 @@
+# CK1 – bắt flood tcp/udp giả mạo nguồn: B0, V1 (fp32/int8), IF, V4 KitNET-lite (fp32/int8), mỗi bộ ± NR
+description: "CK1: AE/IF/KitNET-lite ± bộ đếm độ mới nguồn (NR)"
+ck1:
+  n: 100          # cửa sổ NR (gói) – chốt trước trong tieu_chi_thanh_cong_CK.md
+  kitnet_m: 10    # kích thước tối đa một nhóm đặc trưng của V4
+ablation_grid: false
