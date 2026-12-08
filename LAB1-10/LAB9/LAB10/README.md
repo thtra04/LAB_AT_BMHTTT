@@ -16,7 +16,7 @@
 | Runbook (các bước chạy) | [trien_khai/RUNBOOK_LAB10.md](trien_khai/RUNBOOK_LAB10.md) |
 | Ảnh minh chứng | [baocao/hinh/](baocao/hinh/) |
 
-> **Link video YouTube:** chưa cập nhật (sẽ bổ sung sau khi quay).
+> **Link video YouTube:** https://youtu.be/GJx2kGewZlA
 
 ## 2. Tên bài Lab
 

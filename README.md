@@ -19,7 +19,7 @@ Repository lưu trữ các bài thực hành của học phần **An toàn Bảo
 | [LAB1-10/LAB6](LAB1-10/LAB6/) | Xác thực Active Directory và chính sách truy cập trên pfSense (pfSense AD Authentication & Access Policies) |
 | [LAB1-10/LAB7](LAB1-10/LAB7/) | Xây dựng chính sách Web Protection trên mô hình pfSense + Web Proxy (E2Guardian, Squid, ClamAV) |
 | [LAB1-10/LAB8](LAB1-10/LAB8/) | Local DNS Attack (DNS Spoofing & Cache Poisoning) |
-| [LAB1-10/LAB9/LAB10](LAB1-10/LAB9/LAB10/) | Remote DNS Cache Poisoning – tấn công Kaminsky từ xa (pfSense + Kali, runbook trong `trien_khai/`) |
+| [LAB1-10/LAB9/LAB10](LAB1-10/LAB9/LAB10/) | Remote DNS Cache Poisoning – tấn công Kaminsky từ xa (pfSense + Kali, runbook trong `trien_khai/`); video: https://youtu.be/GJx2kGewZlA |
 | [LAB1-10/LAB10/LAB1](LAB1-10/LAB10/LAB1/) | Mã hóa đối xứng cổ điển – Java Swing + Microsoft SQL Server (LAB 1 phần mật mã); video: https://youtu.be/FRcDdw3AoHI |
 | [Báo cáo tổng hợp](LAB1-10/11CNPM2-TongHop_Lab1-10_1150080120-HoangThanhTra.docx) | File Word gộp báo cáo các bài trong `LAB1-10/`, trình bày theo mẫu `LAB10_MauBaoCao.docx`, có mục lục |
 | [LAB11-15](LAB11-15/) | Các bài mật mã tiếp theo (Java Swing + Microsoft SQL Server): LAB2 Mã hóa hiện đại, LAB3 Mã hóa khóa công khai, LAB4 Diffie-Hellman + Socket; LAB5 (mới có đề bài `LAB5_HuongDan.pdf`) |
