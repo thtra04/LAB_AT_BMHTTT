@@ -12,6 +12,7 @@
 | **Báo cáo cuối kỳ** | [tailieu/bao_cao/BaoCao_CK_DT043_1150080120_HoangThanhTra.docx](tailieu/bao_cao/BaoCao_CK_DT043_1150080120_HoangThanhTra.docx) (+ bản PDF cùng tên) |
 | **Slide** (~5 phút, 13 slide + 5 phụ lục) | [pptx](tailieu/thuyet_trinh/SlideThuyetTrinh_CK_DT043_1150080120_HoangThanhTra.pptx) · [PDF](tailieu/thuyet_trinh/SlideThuyetTrinh_CK_DT043_1150080120_HoangThanhTra.pdf) |
 | Kịch bản thuyết trình (khớp video mẫu) | [.md](tailieu/thuyet_trinh/KICH_BAN_THUYET_TRINH_CK.md) · [Word](tailieu/thuyet_trinh/KichBanThuyetTrinh_CK_DT043_1150080120_HoangThanhTra.docx) |
+| Hỏi – đáp dự kiến khi bảo vệ (58 câu, có trả lời) | [.md](tailieu/thuyet_trinh/HOI_DAP_CK.md) · [Word](tailieu/thuyet_trinh/HoiDap_CK_DT043_1150080120_HoangThanhTra.docx) – sinh bằng `report/build_hoidap_ck.py` |
 | Video mẫu thuyết trình (không commit) | `tailieu/video/Video_mau_thuyet_trinh_CK_DT043.mp4` – slide + demo thật trên dashboard + phụ đề lời thoại |
 | Notebook trình bày (đã chạy, có output) | [src/DT043_CK_walkthrough.ipynb](src/DT043_CK_walkthrough.ipynb) |
 | Tiêu chí thành công (chốt trước khi chạy) | [tailieu/docs/tieu_chi_thanh_cong_CK.md](tailieu/docs/tieu_chi_thanh_cong_CK.md) |
