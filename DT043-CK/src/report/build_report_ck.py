@@ -17,7 +17,9 @@ sys.path.insert(0, str(HERE))
 
 from chapters_results import Results  # noqa: E402
 from ck_end import appendix, ch6_system, ch7_conclusion  # noqa: E402
-from ck_intro import ch1_intro, ch2_recap, cover  # noqa: E402
+from ck_front import front_matter  # noqa: E402
+from ck_intro import ch1_intro, ch2_recap  # noqa: E402
+from ck_restructure import restructure  # noqa: E402
 from ck_tracks import CK, ch3_ck1, ch4_ck2, ch5_ck3, ck3_posthoc  # noqa: E402
 from docx_helpers import Report  # noqa: E402
 
@@ -31,7 +33,7 @@ def main() -> None:
         raise SystemExit("Không được ghi đè báo cáo giữa kỳ")
     D = json.loads((HERE / "deck_ck.json").read_text(encoding="utf-8"))
     R, G, X = Report(), Results(ROOT), CK(ROOT)
-    cover(R)
+    start = front_matter(R)   # bìa trường, bìa phụ, cảm ơn, cam đoan, nhận xét, mục lục, lời mở đầu
     ch1_intro(R, G)
     ch2_recap(R, G, ROOT)
     ch3_ck1(R, X)
@@ -64,6 +66,7 @@ def main() -> None:
                 b = R.doc.add_paragraph(it, style="List Bullet")
                 anchor._p.addnext(b._p)
                 anchor = b
+    restructure(R, start)     # xếp lại theo khung 7 chương của mẫu báo cáo học phần
     OUT.parent.mkdir(parents=True, exist_ok=True)
     R.save(OUT)
     print(f"Đã lưu {OUT} – {R.n_tab} bảng, {R.n_fig} hình")
