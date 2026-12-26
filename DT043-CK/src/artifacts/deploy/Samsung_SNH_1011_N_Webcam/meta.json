@@ -1,7 +1,7 @@
 {
  "device": "Samsung_SNH_1011_N_Webcam",
  "variant": "V3 (V1 int8 + NR)",
- "exp": "CK1",
+ "exp": "CK1r2",
  "seed": 42,
  "quant_mode": "int8",
  "input_dim": 115,
@@ -132,12 +132,12 @@
   "col_index": 27,
   "raw_thr": 1.5,
   "n": 100,
-  "k": 4
+  "k": 50
  },
  "test_metrics": {
   "tpr": 1.0,
-  "fpr": 0.01381339131546972,
-  "macro_f1": 0.996347311533009,
-  "f1_balanced": 0.9931406795808193
+  "fpr": 0.008633369572168575,
+  "macro_f1": 0.9977227087097444,
+  "f1_balanced": 0.9957018688910821
  }
 }

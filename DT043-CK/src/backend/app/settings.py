@@ -10,7 +10,7 @@ PROCESSED_DIR = Path(os.environ.get("DT043_PROCESSED_DIR", PROJECT / "data" / "p
 DB_PATH = Path(os.environ.get("DT043_DB", PROJECT / "db" / "dt043.sqlite3"))
 FRONTEND_DIR = PROJECT / "frontend"
 TABLES_DIR = PROJECT / "results" / "tables"
-EMU_DIR = Path(os.environ.get("DT043_EMU_DIR", PROJECT / "artifacts" / "emulation"))   # gói cờ cho mô phỏng CK2
+EMU_DIR = Path(os.environ.get("DT043_EMU_DIR", PROJECT / "artifacts" / "emulation_r2"))   # gói cờ cho mô phỏng CK2 (V3 vòng 2; vòng 1: artifacts/emulation)
 
 MAX_SAMPLES_PER_REQUEST = 20_000      # chống gửi lô quá lớn
 MTD_TIME_PERIOD_S = 60                # chu kỳ MTD time-based (mô phỏng)

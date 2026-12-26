@@ -39,4 +39,13 @@ Step "CK2 – MTD lai vòng kín trên mạng giả lập" { & $py ai/scripts/16
 Step "CK3 – học liên kết" { & $py ai/scripts/17_ck3_fl.py --workers 3 }
 Step "CK3 – tổng hợp" { & $py ai/scripts/18_ck3_aggregate.py }
 Step "Đối chiếu tiêu chí cuối kỳ" { & $py ai/scripts/19_ck_criteria.py }
+# ---- vòng 2: tailieu/docs/quy_trinh_vong2.md – ghi ra file riêng (ckr2_*, ck2r2_*, CK1r2, CK3r2), không đè kết quả vòng 1
+Step "Vòng 2 – chọn cấu hình V4 trên benign" { & $py ai/scripts/22_ck_r2_select_v4.py }
+Step "Vòng 2 – CK1" { & $py ai/scripts/23_ck_r2_run.py ck1 --workers 2 }
+Step "Vòng 2 – CK3 mốc tập trung" { & $py ai/scripts/23_ck_r2_run.py central --workers 1 }
+Step "Vòng 2 – CK3 học liên kết" { & $py ai/scripts/23_ck_r2_run.py ck3 --workers 3 }
+Step "Vòng 2 – CK2" { & $py ai/scripts/16_ck2_mtd_emulation.py --ck1 CK1r2 }
+Step "Vòng 2 – edge benchmark (máy rảnh)" { & $py ai/scripts/15_ck1_bench.py --ck1 CK1r2 }
+Step "Vòng 2 – xuất gói triển khai V3" { & $py ai/scripts/08_export_deploy.py --exp CK1r2 }
+Step "Vòng 2 – đối chiếu 7 tiêu chí" { & $py ai/scripts/24_ck_r2_aggregate.py }
 Write-Host "Xong. Báo cáo Word và slide không bị thay đổi. Chạy demo: $py -m uvicorn backend.app.main:app --port 8000"

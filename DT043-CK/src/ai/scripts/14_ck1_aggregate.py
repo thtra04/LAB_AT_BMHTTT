@@ -229,15 +229,17 @@ def figures(df, summ, rpa, ab, fresh) -> None:
 
     # 2) macro-F1 theo thiết bị
     dev = df.groupby(["device", "config"]).macro_f1.mean().unstack()
-    short = [d.split("_")[0] + ("_" + d.split("_")[-1] if "SimpleHome" in d or "Provision" in d else "") for d in dev.index]
+    names = {"Provision_PT_737E": "PT-737E", "Provision_PT_838": "PT-838", "SimpleHome_XCS7_1002": "SH-1002",
+             "SimpleHome_XCS7_1003": "SH-1003"}
+    short = [next((v for k, v in names.items() if d.startswith(k)), d.split("_")[0]) for d in dev.index]
     fig, ax = plt.subplots(figsize=(10, 3.4))
     for i, c in enumerate(sel):
         ax.bar(np.arange(len(dev)) + (i - 1.5) * w, dev[c], w, label=LABEL[c], color=cols[c])
     ax.set_xticks(np.arange(len(dev)))
-    ax.set_xticklabels(short, rotation=20, fontsize=8)
+    ax.set_xticklabels(short, fontsize=9)
     ax.set_ylabel("macro-F1 cửa sổ (TB 5 seed)")
     ax.set_ylim(0, 1.05)
-    ax.legend(fontsize=8, ncol=4, loc="lower left")
+    ax.legend(fontsize=8, ncol=4, loc="lower center", bbox_to_anchor=(0.5, 1.0), frameon=False)
     fig.tight_layout()
     fig.savefig(FIG / "fig_ck1_macro_f1_by_device.png", dpi=140)
     plt.close(fig)
@@ -266,6 +268,8 @@ def figures(df, summ, rpa, ab, fresh) -> None:
     fig, ax1 = plt.subplots(figsize=(5.5, 3.2))
     ax1.plot(a.n, a.macro_f1, "o-", label="macro-F1 (V1 int8 + NR)")
     ax1.set_xscale("log")
+    ax1.set_xticks(a.n, [str(int(n)) for n in a.n])
+    ax1.minorticks_off()
     ax1.set_xlabel("Cửa sổ NR n (gói)")
     ax1.set_ylabel("macro-F1")
     ax2 = ax1.twinx()

@@ -48,7 +48,7 @@ footer { color: var(--muted); font-size: 12px; padding: 0 20px 20px; }
 
 .sw-nr { background: var(--nr); height: 10px; }
 button.secondary { background: none; color: var(--accent); }
-h2 select { font-size: 12px; font-weight: 400; }
+h2 select { font-size: 12px; font-weight: 400; min-width: 0; }
 .emu-wrap { display: grid; grid-template-columns: minmax(0, 3fr) minmax(200px, 1fr); gap: 12px; }
 #emu-svg { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); }
 #emu-svg .col-label { fill: var(--muted); font-size: 12px; text-anchor: middle; }

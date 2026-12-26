@@ -7,7 +7,8 @@ Vòng đo mỗi gói:
   C  'v1_full' : B + lượng tử hóa đầu vào, giải lượng tử đầu ra, MSE, so ngưỡng (đường đi đầy đủ của một gói)
   D  'v4'      : V4 – invoke tầng tổ hợp int8 + RMSE nhóm + tầng đầu ra (numpy)
 Chạy:  python ai/scripts/15_ck1_bench.py [--device Danmini_Doorbell] [--quick]
-Đầu ra: results/raw/CK1_edge/bench.csv, bench_meta.json
+Vòng 2 (V3 với NR đa số, không đo V4):  python ai/scripts/15_ck1_bench.py --ck1 CK1r2
+Đầu ra: results/raw/<ck1>_edge/bench.csv, bench_meta.json
 """
 from __future__ import annotations
 
@@ -53,7 +54,7 @@ def child(a) -> None:
     if a.affinity is not None:
         psutil.Process().cpu_affinity([a.affinity])
     proc = psutil.Process()
-    mdir = ROOT / "artifacts" / "models" / "CK1" / a.device
+    mdir = ROOT / "artifacts" / "models" / a.ck1 / a.device
     meta3 = json.loads((mdir / "v3_meta.json").read_text(encoding="utf-8"))
     rng = np.random.default_rng(0)
     x = rng.normal(0, 1, (4096, 115)).astype(np.float32)
@@ -146,6 +147,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--device", default="Danmini_Doorbell")
     ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--ck1", default="CK1", choices=("CK1", "CK1r2"))
     ap.add_argument("--child", action="store_true")
     ap.add_argument("--loop", default="v1")
     ap.add_argument("--affinity", type=int)
@@ -165,8 +167,8 @@ def main() -> None:
     n_iter, rep = (1000, 2) if a.quick else (a.n_iter, a.repeats)
     rows = []
     for rnd in range(2):          # 2 vòng xen kẽ để giảm ảnh hưởng nhiễu nền
-        for loop in ("v1", "v1+nr", "v1_full", "v4"):
-            cmd = [sys.executable, __file__, "--child", "--device", a.device, "--loop", loop,
+        for loop in ("v1", "v1+nr", "v1_full") + (("v4",) if a.ck1 == "CK1" else ()):
+            cmd = [sys.executable, __file__, "--child", "--device", a.device, "--ck1", a.ck1, "--loop", loop,
                    "--n-iter", str(n_iter), "--repeats", str(rep)]
             if pin is not None:
                 cmd += ["--affinity", str(pin)]
@@ -183,7 +185,7 @@ def main() -> None:
             print(f"[{rnd}] {loop:8s} p50={r['p50_us']:.2f}us p95={r['p95_us']:.2f}us thr={r['throughput_samples_s']:.0f}/s "
                   f"E≈{r['energy_proxy_uJ']:.1f}uJ rssΔ={r['rss_delta_mb']:.1f}MB size={r['size_bytes']}B "
                   f"({r['delegate']})", flush=True)
-    out = ROOT / "results" / "raw" / "CK1_edge"
+    out = ROOT / "results" / "raw" / f"{a.ck1}_edge"
     out.mkdir(parents=True, exist_ok=True)
     df = pd.DataFrame(rows)
     df.to_csv(out / ("bench_quick.csv" if a.quick else "bench.csv"), index=False)

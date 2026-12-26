@@ -52,11 +52,19 @@ async function loadAlerts() {
 async function loadMtd() {
   const ms = await api("/api/mtd/actions?limit=50");
   fill("#mtd", ms.map((m) => `<tr><td>${m.id}</td><td>${esc(m.device)}</td><td>${m.technique}</td>
-    <td>${m.trigger_kind === "event" ? "sự kiện (AE)" : "chu kỳ"}</td><td>${esc(m.detail)}</td></tr>`));
+    <td>${m.trigger_kind === "event" ? "sự kiện" : "chu kỳ"}</td><td>${esc(m.detail)}</td></tr>`));
 }
 
+const EXP_NOTES = {
+  r2: "Vòng 2 (26/12/2026): ngưỡng không đổi, đạt 7/7 mục. Làm sau khi đã thấy kết quả vòng 1 nên không phải kiểm chứng độc lập.",
+  r1: "Vòng 1 (07/12/2026): theo tiêu chí chốt trước khi chạy, đạt 3/7 mục.",
+  gk: "Bài giữa kỳ: đạt 1/6 tiêu chí.",
+};
+
 async function loadExperiments() {
-  const rows = await api("/api/experiments?which=" + $("#exp-which").value);
+  const which = $("#exp-which").value;
+  $("#exp-note").textContent = EXP_NOTES[which === "gk" ? "gk" : which.endsWith("r2") ? "r2" : "r1"];
+  const rows = await api("/api/experiments?which=" + which);
   $("#experiments thead").innerHTML = "";
   if (!rows.length) return fill("#experiments", []);
   const cols = Object.keys(rows[0]);

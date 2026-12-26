@@ -1,0 +1,7 @@
+# CK1 vòng 2 – thiết kế SAU khi thấy kết quả vòng 1; quy trình: tailieu/docs/quy_trinh_vong2.md
+description: "CK1 vòng 2: NR quy tắc đa số k = n/2 + V4 v2 (KitNET-lite, tầng xác suất đuôi)"
+ck1:
+  n: 100              # đúng như tieu_chi_thanh_cong_CK.md (KHÔNG đổi theo ablation trên test)
+  kitnet_m: 10        # như vòng 1
+  v4_combine: max     # chọn chỉ trên benign DStrn/DSopt: ai/scripts/22_ck_r2_select_v4.py
+ablation_grid: false

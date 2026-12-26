@@ -125,6 +125,22 @@ def test_emulation_endpoint(client, tmp_path):
     assert client.get("/api/emulation", params={"horizon": 10**6}).status_code == 422
 
 
-def test_experiments_which(client):
-    assert client.get("/api/experiments", params={"which": "ck1"}).status_code == 200
-    assert client.get("/api/experiments", params={"which": "x"}).status_code == 422
+def test_experiments_which(client, tmp_path, monkeypatch):
+    from backend.app import main
+
+    get = lambda w: client.get("/api/experiments", params={"which": w})  # noqa: E731
+    assert all(get(w).status_code == 200 for w in main.EXPERIMENT_TABLES)
+    assert get("x").status_code == 422 and get("gkr2").status_code == 422
+    # vòng 2 có bảng riêng, mã được đổi thành tên đọc được; mã "data" của vòng 1 giữ nguyên
+    pd.DataFrame({"config": ["V1int8+NR", "NR"], "params": [8059, None], "macro_f1": [0.998183, 0.273477],
+                  "fpr": [0.001554, 0.0]}).to_csv(tmp_path / "ckr2_summary.csv", index=False)
+    pd.DataFrame({"aggregator": ["fedavg"], "attack": ["data"], "v3": [0.9249], "ae": [0.4779]}).to_csv(
+        tmp_path / "ckr2_fl_summary.csv", index=False)
+    pd.DataFrame({"aggregator": ["fedavg"], "attack": ["data"], "macro_f1_mean": [0.702]}).to_csv(
+        tmp_path / "ck3_summary.csv", index=False)
+    monkeypatch.setattr(main.S, "TABLES_DIR", tmp_path)
+    r = get("ck1r2").json()
+    assert r[0] == {"Cấu hình": "V3 = V1 int8 + NR (k = 50)", "Tham số": 8059, "macro-F1": 0.9982, "FPR": 0.0016}
+    assert r[1]["Cấu hình"] == "NR một mình" and r[1]["Tham số"] is None
+    assert get("ck3r2").json()[0]["Tấn công"].startswith("S1") and get("ck3").json()[0]["Tấn công"] == "data"
+    assert get("ck2r2").json() == []                                      # chưa có bảng thì trả danh sách rỗng

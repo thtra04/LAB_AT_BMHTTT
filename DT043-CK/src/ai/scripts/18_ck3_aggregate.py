@@ -240,7 +240,7 @@ def posthoc(df: pd.DataFrame, runs: pd.DataFrame, ref: pd.DataFrame) -> None:
     per_dev = pdf.groupby("device").macro_f1.mean().rename("posthoc").to_frame()
     per_dev["base40"] = df[(df.aggregator == "fedavg") & (df.attack == "none") & df.seed.isin(ph.seed)].groupby(
         "device").macro_f1.mean()
-    per_dev["centralized"] = ref.groupby("device").macro_f1.mean()
+    per_dev["centralized"] = ref[ref.seed.isin(ph.seed)].groupby("device").macro_f1.mean()   # cùng các seed hậu kiểm như 2 cột kia
     per_dev.to_csv(TAB / "ck3_posthoc_per_device.csv")
     say("\n[HẬU KIỂM – không thuộc tiêu chí chốt trước] FedAvg nhiều vòng hơn:\n" + ph.round(4).to_string(index=False))
     say(per_dev.round(4).to_string())

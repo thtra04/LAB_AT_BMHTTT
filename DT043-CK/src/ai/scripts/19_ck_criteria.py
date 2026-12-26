@@ -21,8 +21,8 @@ ROOT = Path(__file__).resolve().parents[2]
 TAB = ROOT / "results" / "tables"
 
 
-def rq3() -> dict:
-    b = pd.read_csv(ROOT / "results" / "raw" / "CK1_edge" / "bench.csv")
+def rq3(edge: str = "CK1_edge") -> dict:
+    b = pd.read_csv(ROOT / "results" / "raw" / edge / "bench.csv")
     p95 = b.groupby("loop").p95_us.mean()
     add = p95["v1+nr"] - p95["v1"]
     state = int(b.nr_state_bytes.max())
@@ -37,8 +37,8 @@ def rq3() -> dict:
             "pass": bool(add <= 1.0 and state <= 1024 and pkg <= 50 * 1024)}
 
 
-def rq5() -> dict:
-    c = pd.read_csv(TAB / "ck2_vs_time_same_budget.csv")
+def rq5(prefix: str = "ck2_") -> dict:
+    c = pd.read_csv(TAB / f"{prefix}vs_time_same_budget.csv")
     parts, ok = [], True
     for att in ("mixed", "evasive"):
         d = c[c.attacker == att].set_index("policy")

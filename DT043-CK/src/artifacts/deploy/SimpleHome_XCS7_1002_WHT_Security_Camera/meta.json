@@ -1,7 +1,7 @@
 {
  "device": "SimpleHome_XCS7_1002_WHT_Security_Camera",
  "variant": "V3 (V1 int8 + NR)",
- "exp": "CK1",
+ "exp": "CK1r2",
  "seed": 42,
  "quant_mode": "int8",
  "input_dim": 115,
@@ -132,12 +132,12 @@
   "col_index": 27,
   "raw_thr": 1.5,
   "n": 100,
-  "k": 2
+  "k": 50
  },
  "test_metrics": {
   "tpr": 0.9989667273766204,
-  "fpr": 0.00966183574879227,
-  "macro_f1": 0.982535385206539,
-  "f1_balanced": 0.9946754175617565
+  "fpr": 0.0,
+  "macro_f1": 0.9850011917085586,
+  "f1_balanced": 0.9994830966372633
  }
 }

@@ -4,6 +4,7 @@ bộ phát hiện thật của CK1). Monte Carlo R lần chạy mỗi cấu hìn
 Chạy (sau 13_ck1_flood.py, cần điểm seed 42):
   python ai/scripts/16_ck2_mtd_emulation.py            # R = 300
   python ai/scripts/16_ck2_mtd_emulation.py --runs 50  # thử nhanh
+  python ai/scripts/16_ck2_mtd_emulation.py --ck1 CK1r2   # vòng 2: bộ phát hiện V3 của vòng 2, ghi ra ck2r2_* (không đè ck2_*)
 Đầu ra: results/tables/ck2_*.csv, results/figures/fig_ck2_*.png, results/ck2_emulation.log
 """
 from __future__ import annotations
@@ -25,7 +26,6 @@ sys.path.insert(0, str(ROOT / "ai" / "src"))
 from nbaiot.mtd.emulation import VM_DEVICE, EmuConfig, Policy, load_streams, run_episode, save_bundle  # noqa: E402
 
 TAB, FIG = ROOT / "results" / "tables", ROOT / "results" / "figures"
-SCORES, METRICS = ROOT / "results" / "scores" / "CK1", ROOT / "results" / "raw" / "CK1"
 TIME_PERIODS = (1, 2, 3, 5, 8, 12, 20, 35, 60, 100)
 _STREAMS = None
 
@@ -41,9 +41,13 @@ def policies() -> list[Policy]:
     return p
 
 
-def _init(batch: int) -> None:
+def _dirs(ck1: str) -> tuple[Path, Path]:
+    return ROOT / "results" / "scores" / ck1, ROOT / "results" / "raw" / ck1
+
+
+def _init(batch: int, ck1: str) -> None:
     global _STREAMS
-    _STREAMS = load_streams(SCORES, METRICS, batch=batch)
+    _STREAMS = load_streams(*_dirs(ck1), batch=batch)
 
 
 def _job(args) -> dict:
@@ -81,10 +85,11 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", type=int, default=300)
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--ck1", default="CK1", choices=("CK1", "CK1v2", "CK1r2"), help="nguồn bộ phát hiện")
     a = ap.parse_args()
     cfg = EmuConfig()
     vmd = dict(VM_DEVICE)
-    pre = "ck2_"
+    pre = {"CK1": "ck2_", "CK1v2": "ck2v2_", "CK1r2": "ck2r2_"}[a.ck1]
     TAB.mkdir(parents=True, exist_ok=True)
     FIG.mkdir(parents=True, exist_ok=True)
     log = open(ROOT / "results" / f"{pre}emulation.log", "w", encoding="utf-8")
@@ -95,8 +100,8 @@ def main() -> None:
         log.write(s + "\n")
 
     say("Cấu hình:", json.dumps(asdict(cfg)), "| runs =", a.runs, "| VM→thiết bị:", json.dumps(vmd))
-    st = load_streams(SCORES, METRICS, batch=cfg.batch)
-    save_bundle(st, ROOT / "artifacts" / "emulation")      # gói bit nén cho backend/dashboard
+    st = load_streams(*_dirs(a.ck1), batch=cfg.batch)
+    save_bundle(st, ROOT / "artifacts" / {"CK1": "emulation", "CK1v2": "emulation_v2", "CK1r2": "emulation_r2"}[a.ck1])      # gói bit nén cho backend/dashboard
     conf = [{"vm": v, "device": d, "ws": st[d].ws, "n": st[d].n, "k": st[d].k,
              "confirm_V1": st[d].confirm["V1"], "confirm_V3": st[d].confirm["V3"]} for v, d in vmd.items()]
     pd.DataFrame(conf).to_csv(TAB / f"{pre}detector_config.csv", index=False)
@@ -104,7 +109,7 @@ def main() -> None:
 
     jobs = [(p, cfg, att, a.runs) for att in ("mixed", "evasive") for p in policies()]
     t0 = time.time()
-    with ProcessPoolExecutor(a.workers, initializer=_init, initargs=(cfg.batch,)) as ex:
+    with ProcessPoolExecutor(a.workers, initializer=_init, initargs=(cfg.batch, a.ck1)) as ex:
         rows = list(ex.map(_job, jobs))
     df = pd.DataFrame(rows)
     df.to_csv(TAB / f"{pre}policies.csv", index=False)
@@ -157,7 +162,7 @@ def main() -> None:
     axes[0].set_ylabel("Tỉ lệ chiếm được V8 (ASR)")
     axes[1].legend(fontsize=7, loc="upper right")
     fig.tight_layout()
-    fig.savefig(FIG / "fig_ck2_asr_vs_cost.png", dpi=140)
+    fig.savefig(FIG / f"fig_{pre}asr_vs_cost.png", dpi=140)
     plt.close(fig)
 
     # một lần chạy có vết thời gian để minh họa (kẻ tấn công né tránh, V1 vs V3)

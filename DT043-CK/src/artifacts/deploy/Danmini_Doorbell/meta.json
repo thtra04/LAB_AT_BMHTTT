@@ -1,7 +1,7 @@
 {
  "device": "Danmini_Doorbell",
  "variant": "V3 (V1 int8 + NR)",
- "exp": "CK1",
+ "exp": "CK1r2",
  "seed": 42,
  "quant_mode": "int8",
  "input_dim": 115,
@@ -132,12 +132,12 @@
   "col_index": 27,
   "raw_thr": 1.5,
   "n": 100,
-  "k": 2
+  "k": 50
  },
  "test_metrics": {
   "tpr": 1.0,
-  "fpr": 0.014145810663764961,
-  "macro_f1": 0.9963907244049921,
-  "f1_balanced": 0.9929767693138845
+  "fpr": 0.002487175501321312,
+  "macro_f1": 0.9993690564341857,
+  "f1_balanced": 0.998757956839
  }
 }

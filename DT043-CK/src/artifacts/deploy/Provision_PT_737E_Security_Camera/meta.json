@@ -1,7 +1,7 @@
 {
  "device": "Provision_PT_737E_Security_Camera",
  "variant": "V3 (V1 int8 + NR)",
- "exp": "CK1",
+ "exp": "CK1r2",
  "seed": 42,
  "quant_mode": "int8",
  "input_dim": 115,
@@ -132,12 +132,12 @@
   "col_index": 27,
   "raw_thr": 1.5,
   "n": 100,
-  "k": 2
+  "k": 50
  },
  "test_metrics": {
   "tpr": 1.0,
-  "fpr": 0.004609072002697993,
-  "macro_f1": 0.998817799557663,
-  "f1_balanced": 0.9977007626738448
+  "fpr": 0.0017986622449553144,
+  "macro_f1": 0.9995392870338373,
+  "f1_balanced": 0.999101476947268
  }
 }

@@ -170,14 +170,23 @@ def mtd_tick():
     return {"created": STATE["mtd"].tick(devs)}
 
 
+CK2_COLS = {"attacker": "Kẻ tấn công", "policy": "Chính sách", "asr": "ASR", "moves_per_100": "MTD/100 bước",
+            "wasted_per_100": "MTD vô ích/100", "exposure_per_100": "Lộ diện VM·bước/100",
+            "detect_delay_mean": "Trễ phát hiện (bước)"}
 EXPERIMENT_TABLES = {
+    # vòng 2: làm sau khi đã thấy kết quả vòng 1 (tailieu/docs/quy_trinh_vong2.md), bảng riêng, không đè vòng 1
+    "ck1r2": ("ckr2_summary.csv",
+              {"config": "Cấu hình", "params": "Tham số", "macro_f1": "macro-F1", "macro_f1_ci95": "±KTC95", "tpr": "TPR",
+               "fpr": "FPR", "rec:gafgyt/tcp": "Recall tcp", "rec:gafgyt/udp": "Recall udp"}),
+    "ck2r2": ("ck2r2_policies.csv", CK2_COLS),
+    "ck3r2": ("ckr2_fl_summary.csv",
+              {"aggregator": "Gộp", "attack": "Tấn công", "v3": "macro-F1 hệ V3 (client trung thực)", "v3_fpr": "FPR hệ V3",
+               "ae": "macro-F1 AE đơn lẻ", "best_val": "val loss tốt nhất"}),
+    # vòng 1: theo tiêu chí chốt trước
     "ck1": ("ck1_summary_by_config.csv",
             {"label": "Cấu hình", "params": "Tham số", "macro_f1_mean": "macro-F1", "macro_f1_ci95": "±KTC95",
              "tpr_mean": "TPR", "fpr_mean": "FPR", "rec:gafgyt/tcp": "Recall tcp", "rec:gafgyt/udp": "Recall udp"}),
-    "ck2": ("ck2_policies.csv",
-            {"attacker": "Kẻ tấn công", "policy": "Chính sách", "asr": "ASR", "moves_per_100": "MTD/100 bước",
-             "wasted_per_100": "MTD vô ích/100", "exposure_per_100": "Lộ diện VM·bước/100",
-             "detect_delay_mean": "Trễ phát hiện (bước)"}),
+    "ck2": ("ck2_policies.csv", CK2_COLS),
     "ck3": ("ck3_summary.csv",
             {"aggregator": "Gộp", "attack": "Tấn công", "macro_f1_mean": "macro-F1 (client trung thực)",
              "macro_f1_ci95": "±KTC95", "tpr_mean": "TPR", "fpr_mean": "FPR", "rounds_mean": "Số vòng"}),
@@ -186,16 +195,26 @@ EXPERIMENT_TABLES = {
             "macro_f1_ci95": "±KTC95", "tpr_mean": "TPR", "fpr_mean": "FPR", "f1_balanced_mean": "F1 cân bằng",
             "ws_mean": "ws* TB"}),
 }
+# Tên đọc được cho mã trong bảng vòng 2. Mã "data" ở vòng 2 là S1, khác kiểu đầu độc 1:1 cũng mang mã "data" ở vòng 1.
+R2_NAMES = {
+    "config": {"V1": "V1 AE nhẹ", "V1int8": "V1 int8", "V1int8+NR": "V3 = V1 int8 + NR (k = 50)", "V1+NR": "V1 + NR",
+               "V3@k_vong1": "V3 với k* của vòng 1", "NR": "NR một mình", "V4v2": "V4 v2 = AE nhóm + độ hiếm",
+               "V4v2+NR": "V4 v2 + NR", "V4v2_rec": "V4 v2 chỉ AE nhóm", "V4v2_rec+NR": "V4 v2 chỉ AE nhóm + NR",
+               "V4v2_tail": "V4 v2 chỉ độ hiếm", "V4v2_tail+NR": "V4 v2 chỉ độ hiếm + NR"},
+    "attack": {"none": "không", "data": "S1: trộn toàn bộ lưu lượng tấn công", "evade": "S2: thay model chung"},
+}
 
 
 @app.get("/api/experiments")
-def experiments(which: str = Query("ck1", pattern="^(ck1|ck2|ck3|gk)$")):
-    """Bảng tổng hợp: ck1 (bắt flood tcp/udp), ck2 (MTD vòng kín), ck3 (học liên kết), gk (giữa kỳ)."""
+def experiments(which: str = Query("ck1", pattern="^(ck[123](r2)?|gk)$")):
+    """Bảng tổng hợp: ck1 (bắt flood tcp/udp), ck2 (MTD vòng kín), ck3 (học liên kết), thêm đuôi r2 là vòng 2; gk (giữa kỳ)."""
     fname, cols = EXPERIMENT_TABLES[which]
     f = S.TABLES_DIR / fname
     if not f.exists():
         return [] if which != "gk" else STATE["repo"].list_experiments()
     df = pd.read_csv(f)
+    if which.endswith("r2"):
+        df = df.replace(R2_NAMES)
     df = df[[c for c in cols if c in df.columns]].rename(columns=cols).round(4)
     return df.replace({np.nan: None}).to_dict(orient="records")
 
